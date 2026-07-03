@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Connecting Spotify…</title>
+  </head>
+  <body style="background: #050608; color: #9a9ea6; font-family: system-ui, sans-serif">
+    <p>Connecting Spotify…</p>
+    <script>
+      // Static page Spotify's OAuth redirect lands on. It never loads the
+      // full app — it just hands the auth code back to the window that
+      // opened this popup, then closes itself. See src/media/spotifyAuth.ts.
+      var params = new URLSearchParams(window.location.search);
+      if (window.opener) {
+        window.opener.postMessage(
+          {
+            source: 'spotify-oauth',
+            code: params.get('code'),
+            state: params.get('state'),
+            error: params.get('error'),
+          },
+          window.location.origin,
+        );
+      }
+      window.close();
+    </script>
+  </body>
+</html>

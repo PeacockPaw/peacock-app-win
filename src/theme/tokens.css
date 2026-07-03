@@ -1,0 +1,106 @@
+/**
+ * Peacock Cockpit design tokens.
+ * Deep black base, gloss black panels, dark metallic red highlights,
+ * peacock accent sweep (emerald / deep blue / turquoise / red).
+ */
+:root {
+  /* Base surfaces */
+  --pc-bg: #050608;
+  --pc-bg-elevated: #0a0b0e;
+  --pc-panel: #101216;
+  --pc-panel-gloss: linear-gradient(
+    155deg,
+    #1a1c22 0%,
+    #101216 38%,
+    #0a0b0e 62%,
+    #060709 100%
+  );
+  --pc-panel-border: #1f2229;
+  --pc-panel-border-strong: #2a2e37;
+
+  /* Metallic red (primary accent) */
+  --pc-red-900: #3a0d12;
+  --pc-red-700: #6b1620;
+  --pc-red-500: #a1222c;
+  --pc-red-400: #c92f3a;
+  --pc-red-glow: rgba(201, 47, 58, 0.35);
+
+  /* Peacock sweep accents */
+  --pc-emerald: #0f6e5a;
+  --pc-emerald-bright: #16a085;
+  --pc-blue: #12406b;
+  --pc-blue-bright: #1f6fb2;
+  --pc-turquoise: #0f6e78;
+  --pc-turquoise-bright: #17b8c4;
+  --pc-peacock-gradient: linear-gradient(
+    100deg,
+    var(--pc-emerald-bright) 0%,
+    var(--pc-blue-bright) 35%,
+    var(--pc-turquoise-bright) 65%,
+    var(--pc-red-400) 100%
+  );
+
+  /* Accent glow rgba pairs — one per accent hue, same shape as --pc-red-glow,
+     so any "active state" glow (mode selectors, status dots) picks a glow
+     token instead of a screen inventing its own ad hoc rgba(). */
+  --pc-turquoise-glow: rgba(23, 184, 196, 0.35);
+  --pc-emerald-glow: rgba(22, 160, 133, 0.35);
+  --pc-blue-glow: rgba(31, 111, 178, 0.35);
+
+  /* Text */
+  --pc-text-primary: #f2f1ee;
+  --pc-text-secondary: #9a9ea6;
+  --pc-text-muted: #5c6069;
+
+  /* Status (warning states) */
+  --pc-status-ok: #16a085;
+  --pc-status-warn: #d9a441;
+  --pc-status-danger: #c92f3a;
+  --pc-status-info: var(--pc-turquoise-bright);
+  --pc-status-neutral: #9a9ea6;
+  --pc-status-ok-soft: rgba(22, 160, 133, 0.14);
+  --pc-status-warn-soft: rgba(217, 164, 65, 0.14);
+  --pc-status-danger-soft: rgba(201, 47, 58, 0.14);
+  --pc-status-info-soft: rgba(23, 184, 196, 0.14);
+  --pc-status-neutral-soft: rgba(154, 158, 166, 0.12);
+
+  /* Elevation / glass */
+  --pc-shadow-panel: 0 12px 32px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  --pc-shadow-gauge: 0 0 24px rgba(0, 0, 0, 0.6), inset 0 0 40px rgba(0, 0, 0, 0.5);
+
+  /* Layout / radius */
+  --pc-radius-lg: 20px;
+  --pc-radius-md: 14px;
+  --pc-radius-sm: 8px;
+  --pc-radius-pill: 999px;
+
+  /* Spacing scale — the card/gap rhythm every shared component draws from,
+     rather than each screen picking its own px-4/px-5/gap-2/gap-3 by feel. */
+  --pc-space-2xs: 4px;
+  --pc-space-xs: 8px;
+  --pc-space-sm: 12px;
+  --pc-space-md: 16px;
+  --pc-space-lg: 20px;
+  --pc-space-xl: 28px;
+
+  /* Typography scale — badge/label/value/hero type sizes, replacing scattered
+     text-[10px]/text-[11px]/text-[13px] arbitrary values across screens. */
+  --pc-text-2xs: 10px;
+  --pc-text-xs: 11px;
+  --pc-text-sm: 13px;
+  --pc-text-base: 15px;
+  --pc-text-lg: 18px;
+  --pc-text-xl: 22px;
+  --pc-text-2xl: 28px;
+  --pc-text-3xl: 36px;
+
+  /* Animation timing — one scale of durations/easings for every transition
+     and keyframe in the app, so "smooth but not excessive" is enforced by
+     having a small fixed set of values to choose from, not invented per use. */
+  --pc-duration-instant: 120ms;
+  --pc-duration-fast: 180ms;
+  --pc-duration-base: 220ms;
+  --pc-duration-slow: 400ms;
+  --pc-ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+  --pc-ease-out-soft: cubic-bezier(0.16, 1, 0.3, 1);
+}
